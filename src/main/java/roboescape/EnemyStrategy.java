@@ -1,7 +1,7 @@
 package roboescape;
 
-import javafx.scene.shape.Circle;
+import javafx.scene.image.ImageView;
 
 public interface EnemyStrategy {
-    void move(Enemy enemy, Circle player);
+    void move(Enemy enemy, ImageView playerView);
 }

@@ -1,20 +1,17 @@
 package roboescape;
 
-import javafx.scene.shape.Circle;
+import javafx.scene.image.ImageView;
 
 public class PatrolStrategy implements EnemyStrategy {
-    private double dx = 2;
-    private double dy = 2;
+    private double dx = 1.2;
+    private double dy = 0.8;
 
     @Override
-    public void move(Enemy enemy, Circle player) {
-        double newX = enemy.getX() + dx;
-        double newY = enemy.getY() + dy;
-
-        // rebond simple sur les bords
-        if (newX < 20 || newX > 780) dx *= -1;
-        if (newY < 20 || newY > 580) dy *= -1;
-
-        enemy.setPosition(newX, newY);
+    public void move(Enemy enemy, ImageView playerView) {
+        double x = enemy.getCenterX() + dx;
+        double y = enemy.getCenterY() + dy;
+        if (x < 30 || x > 770) dx *= -1;
+        if (y < 30 || y > 570) dy *= -1;
+        enemy.setCenter(x, y);
     }
 }
